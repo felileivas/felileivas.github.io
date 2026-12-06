@@ -1,0 +1,49 @@
+---
+interface Props { mode?: 'all' | 'steps'; }
+const { mode = 'all' } = Astro.props;
+const needs = ['Cloud / migración', 'Software a medida', 'Automatización', 'Integración de APIs', 'Seguridad', 'Datos / BI', 'DevOps / CI-CD', 'No lo sé aún'];
+---
+<div class="intake-box">
+  <form class="intake" data-intake data-mode={mode} novalidate>
+    <fieldset data-step>
+      <legend>Quién eres</legend>
+      <label>Nombre<input name="nombre" autocomplete="name" autocapitalize="words" required /></label>
+      <label>Correo<input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required /></label>
+      <label>Empresa u organización<input name="empresa" autocomplete="organization" /></label>
+    </fieldset>
+    <fieldset data-step>
+      <legend>Qué necesitas</legend>
+      <div class="chips" role="group" aria-label="Tipo de necesidad">
+        {needs.map((n) => <label class="chip-opt"><input type="checkbox" name="need" value={n} /><span>{n}</span></label>)}
+      </div>
+      <label>Cuéntanos el objetivo o el problema<textarea name="objetivo" rows="4" required placeholder="Ej.: queremos reducir el tiempo de despliegue de nuestras aplicaciones…"></textarea></label>
+    </fieldset>
+    <fieldset data-step>
+      <legend>Contexto</legend>
+      <label>Tecnologías o sistemas actuales<input name="stack" placeholder="AWS, Django, sistemas legados…" /></label>
+      <label>Plazo deseado
+        <select name="plazo"><option>Por definir</option><option>Menos de 1 mes</option><option>1 a 3 meses</option><option>3 a 6 meses</option><option>Más de 6 meses</option></select>
+      </label>
+      <label>Presupuesto referencial
+        <select name="presupuesto"><option>Por definir</option><option>Prefiero conversarlo</option><option>Menor a 5 millones CLP</option><option>5 a 20 millones CLP</option><option>Más de 20 millones CLP</option></select>
+      </label>
+    </fieldset>
+    <div class="intake-actions">
+      <span class="step-label" data-label></span>
+      <button type="button" class="btn ghost" data-prev hidden>Atrás</button>
+      <button type="button" class="btn" data-next hidden>Siguiente</button>
+      <button type="submit" class="btn">Generar brief</button>
+    </div>
+  </form>
+  <p class="intake-direct">¿Prefieres escribir directo? <a href="mailto:contacto@ticraft.cl">contacto@ticraft.cl</a></p>
+  <div class="brief" hidden aria-live="polite">
+    <h3>Tu brief está listo</h3>
+    <p class="brief-note">No se envió nada todavía: revísalo y envíalo a <a href="mailto:contacto@ticraft.cl">contacto@ticraft.cl</a>, o cópialo.</p>
+    <pre data-out></pre>
+    <div class="brief-actions">
+      <a class="btn" data-mail href="mailto:contacto@ticraft.cl">Enviar por correo</a>
+      <button type="button" class="btn ghost" data-copy>Copiar brief</button>
+      <button type="button" class="btn ghost" data-edit>Editar</button>
+    </div>
+  </div>
+</div>

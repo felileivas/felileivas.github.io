@@ -1,0 +1,300 @@
+---
+import { INICIO, anios } from '../data/experiencia';
+import Base from '../layouts/Base.astro';
+import Intake from '../components/Intake.astro';
+import { casos, proceso } from '../data/casos';
+---
+
+<Base title="Arquitectura Cloud y Soluciones TI de Alto Impacto" preloadPoster={true} loadHeroScript={true} anchorBase="/" showCases={true} contactHref="#brief">
+  <link slot="head" rel="stylesheet" href="/assets/home.css" />
+  <link slot="head" rel="stylesheet" href="/assets/home-extra.css" />
+  <!-- Hero Section with Video Background -->
+  <header class="hero">
+    <video class="video-bg" muted loop playsinline disablepictureinpicture disableremoteplayback poster="/images/hero-poster.avif" width="1280" height="720" aria-hidden="true">
+      <source src="/images/landing.webm" type='video/webm; codecs="av01.0.05M.08"'>
+      <source src="/images/landing.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="grid-mask" aria-hidden="true"></div>
+    <div class="hero-content">
+      <p class="hero-badge"><span>Cloud</span> AWS · DevOps · Ciberseguridad</p>
+      <h1>Arquitectura Cloud y Soluciones TI de <span class="hl">Alto Impacto</span></h1>
+      <p class="hero-subtitle">Potenciamos la transformación digital de tu empresa con soluciones tecnológicas escalables y seguras.</p>
+      <div class="hero-cta">
+        <a href="#servicios" class="btn-primary">Explora Nuestras Soluciones <span aria-hidden="true">→</span></a>
+        <a href="#brief" class="btn-secondary">Cuéntanos tu proyecto</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Services Section -->
+  <section id="servicios" class="services">
+    <div class="container">
+      <h2>Soluciones que impulsan tu negocio</h2>
+      <p class="section-subtitle">Infraestructura, software y automatización.</p>
+
+      <div class="services-grid">
+        <div class="glass-card">
+          <div class="card-icon"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#cloud"></use></svg></div>
+          <div class="mini mini-cloud" aria-hidden="true">
+            <span class="chip"><b></b>us-east-1 · healthy</span>
+            <span class="chip chip-b"><b></b>auto-scaling 2→12</span>
+            <span class="chip chip-c"><b></b>multi-AZ</span>
+          </div>
+          <h3>Arquitectura Cloud</h3>
+          <p>Reduce costos operativos hasta un 40% con infraestructura cloud optimizada y segura.</p>
+          <ul class="pill-tags"><li>Escalabilidad automática</li><li>Alta disponibilidad</li><li>Seguridad empresarial</li></ul>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#code"></use></svg></div>
+          <div class="mini mini-code" aria-hidden="true">
+            <span class="ln l1"></span><span class="ln l2"></span><span class="ln l3"></span><span class="ln l4"></span>
+            <span class="ok">✓ 128 tests passed</span>
+          </div>
+          <h3>Desarrollo de Software</h3>
+          <p>Soluciones personalizadas que automatizan procesos y mejoran la productividad en un 45%.</p>
+          <ul class="pill-tags"><li>Desarrollo ágil</li><li>Integración continua</li><li>Código mantenible</li></ul>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#gauge"></use></svg></div>
+          <h3>Optimización IT</h3>
+          <p>Incrementa la eficiencia operativa y reduce tiempos de respuesta en un 60%.</p>
+          <ul class="pill-tags"><li>Monitoreo 24/7</li><li>Optimización de recursos</li><li>Análisis predictivo</li></ul>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#bot"></use></svg></div>
+          <h3>Automatización de Procesos</h3>
+          <p>Reduce hasta un 75% el tiempo en tareas repetitivas y minimiza errores operativos.</p>
+          <ul class="pill-tags"><li>Flujos automatizados</li><li>Reducción de errores</li><li>Mayor productividad</li></ul>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#shield"></use></svg></div>
+          <h3>Ciberseguridad y Compliance</h3>
+          <p>Protege tus activos digitales y asegura el cumplimiento normativo con estándares internacionales.</p>
+          <ul class="pill-tags"><li>Protección avanzada</li><li>Auditorías de seguridad</li><li>Cumplimiento normativo</li></ul>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chart-bar"></use></svg></div>
+          <h3>Data Analytics y BI</h3>
+          <p>Toma decisiones estratégicas basadas en datos con insights en tiempo real.</p>
+          <ul class="pill-tags"><li>Dashboards interactivos</li><li>Análisis predictivo</li><li>Reportes automatizados</li></ul>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#file-code"></use></svg></div>
+          <h3>Infraestructura como Código</h3>
+          <p>Reduce errores de configuración en un 90% y acelera los despliegues con IaC.</p>
+          <ul class="pill-tags"><li>Despliegues consistentes</li><li>Control de versiones</li><li>Automatización completa</li></ul>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#plug"></use></svg></div>
+          <h3>Integración de APIs</h3>
+          <p>Conecta y sincroniza tus sistemas para un flujo de datos sin interrupciones.</p>
+          <ul class="pill-tags"><li>Integración segura</li><li>APIs RESTful</li><li>Documentación completa</li></ul>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#rocket"></use></svg></div>
+          <h3>DevOps y CI/CD</h3>
+          <p>Acelera el tiempo de salida al mercado en un 70% con automatización integral.</p>
+          <ul class="pill-tags"><li>Despliegue automatizado</li><li>Testing continuo</li><li>Monitoreo en tiempo real</li></ul>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#eye"></use></svg></div>
+          <h3>Monitoreo y Observabilidad</h3>
+          <p>Detecta y resuelve problemas antes de que afecten a tus usuarios con monitoreo 24/7.</p>
+          <ul class="pill-tags"><li>Alertas proactivas</li><li>Métricas en tiempo real</li><li>Análisis de tendencias</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Casos (portafolio) -->
+  <section id="casos" class="cases">
+    <div class="container">
+      <h2>Casos que hablan por nosotros</h2>
+      <p class="section-subtitle">Proyectos con resultados medibles en servicios críticos.</p>
+      <div class="cases-bento">
+        {casos.map((c, k) => (
+          <article class={`glass-card case-tile ct${k + 1}`}>
+            <p class="case-sector">{c.sector}</p>
+            <p class="case-metric">{c.metrica}</p>
+            <h3>{c.titulo}</h3>
+            <p>{c.resultado}</p>
+            <ul class="pill-tags">{c.stack.map((t) => <li>{t}</li>)}</ul>
+          </article>
+        ))}
+        <article class="glass-card case-tile ct5">
+          <h3>¿Tu caso va aquí?</h3>
+          <p>Cuéntanos el desafío y armamos un plan.</p>
+          <a href="#brief" class="btn-primary">Contar mi caso</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats">
+    <div class="container">
+      <h2>Confianza construida desde la experiencia</h2>
+      <p class="section-subtitle">Más de <span data-years={INICIO}>{anios()}</span> años creando soluciones tecnológicas críticas, con foco en escalabilidad y seguridad.</p>
+
+      <div class="stats-grid">
+        <div class="glass-card stat-card">
+          <span class="stat-icon" aria-hidden="true"><svg focusable="false"><use href="/assets/icons.svg#brain"></use></svg></span>
+          <span class="stat-value" data-count={anios()} data-years={INICIO} data-prefix="+">+{anios()}</span>
+          <span class="stat-label">años de experiencia en backend y cloud</span>
+        </div>
+        <div class="glass-card stat-card">
+          <span class="stat-icon" aria-hidden="true"><svg focusable="false"><use href="/assets/icons.svg#rocket"></use></svg></span>
+          <span class="stat-value" data-count="90" data-suffix="%">90%</span>
+          <span class="stat-label">de reducción de errores en producción</span>
+        </div>
+        <div class="glass-card stat-card">
+          <span class="stat-icon" aria-hidden="true"><svg focusable="false"><use href="/assets/icons.svg#shield"></use></svg></span>
+          <span class="stat-value" data-count="70" data-suffix="%">70%</span>
+          <span class="stat-label">de optimización en tiempos de despliegue</span>
+        </div>
+        <div class="glass-card stat-card">
+          <span class="stat-icon" aria-hidden="true"><svg focusable="false"><use href="/assets/icons.svg#cloud"></use></svg></span>
+          <span class="stat-value">AWS</span>
+          <span class="stat-label">Infraestructuras cloud resilientes</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Método -->
+  <section id="metodo" class="method">
+    <div class="container">
+      <h2>Cómo trabajamos</h2>
+      <p class="section-subtitle">Un proceso claro, del levantamiento a la operación.</p>
+      <ol class="method-grid">
+        {proceso.map(([t, d], i) => <li class="glass-card"><span class="step-n">{i + 1}</span><h3>{t}</h3><p>{d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Filosofía: TI + Craft -->
+  <section id="filosofia" class="philosophy">
+    <div class="container philo-grid">
+      <div class="philo-intro">
+        <img class="philo-logo" src="/images/logo-line.webp" width="180" height="180" alt="Logo de TICRAFT: un martillo, un mouse y una nube" loading="lazy" decoding="async" />
+        <h2>TI + Craft: tecnología con oficio</h2>
+        <p>TICRAFT une la Tecnología de la Información con el espíritu del oficio: aplicar tecnología con maestría, con la precisión y el cuidado de un artesano digital.</p>
+      </div>
+      <ul class="philo-values">
+        <li class="glass-card"><div class="card-icon"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#code"></use></svg></div><h3>Código limpio y documentado</h3><p>Estándares y buenas prácticas para que cada solución sea entendible y fácil de mantener.</p></li>
+        <li class="glass-card"><div class="card-icon"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#bot"></use></svg></div><h3>Automatización siempre que sea posible</h3><p>De CI/CD a infraestructura como código: menos procesos manuales y más eficiencia.</p></li>
+        <li class="glass-card"><div class="card-icon"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#cloud"></use></svg></div><h3>Arquitectura pensada para escalar</h3><p>Sistemas que crecen con la demanda sin comprometer la seguridad ni la estabilidad.</p></li>
+        <li class="glass-card"><div class="card-icon"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#shield"></use></svg></div><h3>Seguridad como prioridad</h3><p>Seguridad desde el diseño, no como un extra, para evitar riesgos innecesarios.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="testimonials-grid">
+        <div class="glass-card testimonial-card">
+          <p class="quote">"Desplegamos un sistema crítico en tiempo récord, gracias a una arquitectura robusta y bien diseñada."</p>
+          <cite>— Responsable técnico</cite>
+        </div>
+        <div class="glass-card testimonial-card">
+          <p class="quote">"Logramos reducir los errores operacionales en más de un 90% tras la integración desarrollada por TICRAFT."</p>
+          <cite>— Jefe de proyecto</cite>
+        </div>
+        <div class="glass-card testimonial-card">
+          <p class="quote">"La solución propuesta fue escalable, segura y completamente automatizada. Una experiencia profesional de alto nivel."</p>
+          <cite>— Encargado de TI</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Stack Section -->
+  <section id="stack" class="tech-stack">
+    <div class="container">
+      <h2>Tecnologías en las que confiamos</h2>
+      <p class="section-subtitle">Herramientas de clase mundial para sistemas seguros y escalables.</p>
+
+      <h3 class="section-heading">Stack Tecnológico Especializado</h3>
+
+      <div class="marquee-wrap" role="group" aria-label="Tecnologías que usamos">
+        <div class="marquee "><ul><li>AWS</li><li>Lambda</li><li>ECS</li><li>Docker</li><li>Terraform</li><li>Python</li><li>FastAPI</li><li>Django</li><li>Node.js</li><li>NestJS</li><li>GraphQL</li><li>GitHub Actions</li><li>GitLab CI</li><li>CloudWatch</li><li>OAuth 2.0</li><li>Pandas</li></ul><ul aria-hidden="true"><li>AWS</li><li>Lambda</li><li>ECS</li><li>Docker</li><li>Terraform</li><li>Python</li><li>FastAPI</li><li>Django</li><li>Node.js</li><li>NestJS</li><li>GraphQL</li><li>GitHub Actions</li><li>GitLab CI</li><li>CloudWatch</li><li>OAuth 2.0</li><li>Pandas</li></ul></div>
+        <div class="marquee rev"><ul><li>Pandas</li><li>OAuth 2.0</li><li>CloudWatch</li><li>GitLab CI</li><li>GitHub Actions</li><li>GraphQL</li><li>NestJS</li><li>Node.js</li><li>Django</li><li>FastAPI</li><li>Python</li><li>Terraform</li><li>Docker</li><li>ECS</li><li>Lambda</li><li>AWS</li></ul><ul aria-hidden="true"><li>Pandas</li><li>OAuth 2.0</li><li>CloudWatch</li><li>GitLab CI</li><li>GitHub Actions</li><li>GraphQL</li><li>NestJS</li><li>Node.js</li><li>Django</li><li>FastAPI</li><li>Python</li><li>Terraform</li><li>Docker</li><li>ECS</li><li>Lambda</li><li>AWS</li></ul></div>
+      </div>
+
+      <div class="tech-grid">
+        <div class="glass-card">
+          <div class="card-icon"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#server"></use></svg></div>
+          <h4>Cloud y Arquitectura</h4>
+          <ul><li>AWS (Lambda, ECS, RDS, S3, IAM, CloudWatch)</li><li>Docker & Contenedores</li><li>Arquitectura serverless & event-driven</li></ul>
+        </div>
+        <div class="glass-card">
+          <div class="card-icon"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#terminal"></use></svg></div>
+          <h4>Desarrollo Backend</h4>
+          <ul><li>Python (Django, FastAPI, AsyncIO)</li><li>Node.js (Express, NestJS)</li><li>GraphQL y REST APIs</li></ul>
+        </div>
+        <div class="glass-card">
+          <div class="card-icon"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#lock"></use></svg></div>
+          <h4>Seguridad y Gobernanza</h4>
+          <ul><li>MFA, IAM, OAuth 2.0, JWT</li><li>Firmas electrónicas avanzadas</li><li>Cifrado de datos y cumplimiento normativo</li></ul>
+        </div>
+        <div class="glass-card">
+          <div class="card-icon"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chart-line"></use></svg></div>
+          <h4>Observabilidad & DevOps</h4>
+          <ul><li>GitLab CI, GitHub Actions, AWS CloudWatch</li><li>CI/CD pipelines & infraestructura como código</li><li>Automatización AWS con boto3 y Terraform</li></ul>
+        </div>
+        <div class="glass-card">
+          <div class="card-icon"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#brain"></use></svg></div>
+          <h4>Ciencia de Datos (aplicada)</h4>
+          <ul><li>Pandas, Scikit-learn, Statsmodels</li><li>Análisis de datos orientado a decisiones</li></ul>
+        </div>
+      </div>
+
+      <h3 class="section-heading">Prácticas y estándares adoptados</h3>
+
+      <div class="glass-card practices-card">
+        <div class="card-icon"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#circle-check"></use></svg></div>
+        <h4>Metodologías y buenas prácticas</h4>
+        <ul>
+          <li>Desarrollo ágil con foco en calidad y entrega continua</li>
+          <li>Diseño orientado a resiliencia y mantenimiento</li>
+          <li>Gobernanza cloud y control de identidades</li>
+          <li>Aplicación de patrones cloud-native</li>
+          <li>Arquitectura orientada a eventos y microservicios</li>
+          <li>Seguridad y cumplimiento normativo por diseño</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Levantamiento -->
+  <section id="brief" class="brief-section">
+    <div class="container brief-narrow">
+      <h2>Cuéntanos tu proyecto en 3 pasos</h2>
+      <p class="section-subtitle">Generamos un brief que puedes enviar o copiar. No se envía nada sin tu decisión.</p>
+      <Intake mode="steps" />
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="container">
+      <h2>¿Quieres transformar tus procesos tecnológicos con resultados concretos?</h2>
+      <a href="#brief" class="btn-primary btn-lg">Cuéntanos tu proyecto</a>
+    </div>
+  </section>
+  <script is:inline src="/assets/fx.js" defer></script>
+  <script is:inline src="/assets/intake.js" defer></script>
+</Base>
+

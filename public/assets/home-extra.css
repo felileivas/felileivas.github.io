@@ -1,0 +1,79 @@
+/* Home: casos en bento, método y levantamiento */
+.cases-bento { display:grid; grid-template-columns:repeat(6,1fr); gap:1.25rem; }
+.case-tile { display:flex; flex-direction:column; gap:.4rem; position:relative; }
+.ct1 { grid-column:span 4; background:linear-gradient(145deg,#3b82f633,#4f46e51a 60%,#ffffff12); padding:2rem; }
+.ct2, .ct3, .ct4, .ct5 { grid-column:span 2; }
+.ct5 { justify-content:center; align-items:flex-start; background:linear-gradient(145deg,#7c3aed40,#3b82f61a); }
+.ct5 .btn-primary { margin-top:.5rem; }
+.case-sector { font-size:.75rem !important; text-transform:uppercase; letter-spacing:.08em; color:#9ca3af !important; margin:0 !important; }
+.case-metric { font:700 2rem/1.1 var(--font-display) !important; color:#93c5fd !important; margin:.25rem 0 !important; }
+.ct1 .case-metric { font-size:3.2rem !important; }
+.pill-tags { display:flex !important; flex-wrap:wrap; gap:.4rem; margin-top:auto; padding-top:.75rem; }
+.pill-tags li { padding:.15rem .65rem !important; border-radius:999px; border:1px solid #ffffff2e; font-size:.75rem !important; color:#d1d5db !important; }
+.pill-tags li::before { content:none !important; }
+.case-note { text-align:center; font-size:.8rem; color:#9ca3af; margin-top:1.5rem; }
+
+.method-grid { list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:1.25rem; }
+.method-grid li { position:relative; }
+.step-n { display:inline-grid; place-items:center; width:2.2rem; height:2.2rem; border-radius:50%; background:linear-gradient(135deg,#3b82f6,#4f46e5); font-weight:700; margin-bottom:.75rem; box-shadow:0 0 16px #3b82f680; }
+
+.brief-narrow { max-width:760px; }
+/* Formulario */
+.intake-box { --fg:#fff; --muted:#9ca3af; --accent:#3b82f6; --border:#ffffff2e; --radius:12px; background:#ffffff12; border:1px solid #ffffff26; border-radius:18px; padding:clamp(1.25rem,3vw,2rem); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+.intake { display:grid; gap:1.25rem; }
+.intake fieldset { border:0; display:grid; gap:1rem; }
+.intake legend { font-weight:700; font-size:1.05rem; margin-bottom:.75rem; color:#fff; }
+.intake label { display:grid; gap:.35rem; font-size:.85rem; color:#9ca3af; font-weight:500; }
+.intake input:not([type=checkbox]), .intake textarea, .intake select { width:100%; padding:.75rem .9rem; border-radius:10px; border:1px solid #ffffff2e; background:#00000033; color:#fff; font:400 1rem var(--font-body); }
+.intake select option { color:#111; }
+.chips { display:flex; flex-wrap:wrap; gap:.5rem; }
+.chip-opt { display:block !important; }
+.chip-opt input { position:absolute; opacity:0; }
+.chip-opt span { display:inline-block; padding:.45rem .9rem; border-radius:999px; border:1px solid #ffffff2e; color:#fff; font-size:.85rem; cursor:pointer; }
+.chip-opt input:checked + span { background:#3b82f6; border-color:#3b82f6; }
+.chip-opt input:focus-visible + span { outline:3px solid #93c5fd; outline-offset:2px; }
+.intake-actions { display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; }
+.step-label { margin-right:auto; font-size:.8rem; color:#9ca3af; }
+.intake[data-mode=steps]::before { content:""; height:4px; border-radius:4px; background:linear-gradient(90deg,#3b82f6 var(--progress,33%),#ffffff26 0); }
+.intake-box .btn { display:inline-flex; align-items:center; justify-content:center; padding:.8rem 1.4rem; border-radius:10px; border:1px solid #3b82f6; background:linear-gradient(135deg,#3b82f6,#4f46e5); color:#fff; font:600 .95rem var(--font-body); text-decoration:none; cursor:pointer; }
+.intake-box .btn.ghost { background:transparent; border-color:#ffffff40; }
+.intake-box .btn:hover { filter:brightness(1.12); }
+.brief h3 { font-size:1.3rem; margin-bottom:.25rem; color:#fff; }
+.brief-note { color:#9ca3af; font-size:.9rem; margin-bottom:1rem; }
+.brief pre { white-space:pre-wrap; word-break:break-word; padding:1rem; border-radius:10px; background:#00000050; border:1px solid #ffffff26; font:.85rem/1.6 ui-monospace,Menlo,monospace; margin-bottom:1rem; color:#e5e7eb; }
+.brief-actions { display:flex; gap:.6rem; flex-wrap:wrap; }
+.brief-section { background:radial-gradient(60% 60% at 50% 0%,#4f46e526,transparent 70%); }
+
+@media (max-width:1024px) { .method-grid { grid-template-columns:repeat(2,1fr); } }
+@media (max-width:768px) { .cases-bento { grid-template-columns:1fr; } .case-tile { grid-column:auto !important; } .method-grid { grid-template-columns:1fr; } }
+.intake-box [hidden] { display:none !important; }
+
+/* Filosofía */
+.philo-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:2.5rem; align-items:center; }
+.philo-intro h2 { text-align:left; margin-top:1.25rem; }
+.philo-intro p { color:#d1d5db; line-height:1.7; text-wrap:pretty; }
+.philo-logo { display:block; width:180px; height:180px; object-fit:contain; filter:drop-shadow(0 0 24px #60a5fa59); }
+.philo-values { list-style:none; display:grid; grid-template-columns:repeat(2,1fr); gap:1.25rem; }
+@media (max-width:900px) { .philo-grid { grid-template-columns:1fr; } .philo-values { grid-template-columns:1fr; } }
+
+/* Formulario: errores solo después de interactuar (guía modern-web: validate-input-after-interaction) */
+.intake input:user-invalid, .intake textarea:user-invalid, .intake select:user-invalid { border-color:#f87171; box-shadow:0 0 0 3px #f8717133; }
+.intake { accent-color:#3b82f6; }
+
+/* iOS / macOS: controles sin el estilo nativo, flecha propia en los select */
+.intake input:not([type=checkbox]), .intake textarea, .intake select, .intake-box .btn { -webkit-appearance:none; appearance:none; }
+.intake textarea { resize:vertical; }
+.intake select { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239ca3af' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right .9rem center; padding-right:2.25rem !important; }
+/* Dispositivos táctiles: aurora más liviana (el desenfoque grande es costoso en iOS) */
+@media (hover:none) { .aurora { filter:blur(44px); } }
+
+/* Look más limpio sin esconder texto: viñetas como etiquetas compactas */
+.services-grid > .glass-card h3 { font-size:1.05rem; }
+.services-grid > .glass-card p { font-size:.9rem; }
+.services-grid > .glass-card .pill-tags { margin-top:auto; padding-top:.9rem; }
+
+/* Contacto directo: bajo el formulario y dentro del brief */
+.intake-direct { margin-top:1rem; text-align:center; color:#9ca3af; font-size:.9rem; }
+form[hidden] + .intake-direct { display:none; }
+.intake-direct a, .brief-note a { color:#93c5fd; text-decoration:underline; text-underline-offset:.2em; }
+.intake-direct a:hover, .brief-note a:hover { color:#fff; }

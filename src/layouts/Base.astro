@@ -1,0 +1,102 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  preloadPoster?: boolean;
+  loadHeroScript?: boolean;
+  anchorBase?: string;
+  showCases?: boolean;
+  contactHref?: string;
+}
+
+const {
+  title,
+  description = 'TICRAFT - Innovación en Software y Arquitectura Cloud',
+  preloadPoster = false,
+  loadHeroScript = false,
+  anchorBase = '/',
+  showCases = false,
+  contactHref = 'mailto:contacto@ticraft.cl',
+} = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const pageTitle = `${title} | TICRAFT`;
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isBlogPage = pathname === '/blog';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'TICRAFT.CL',
+  url: 'https://ticraft.cl/',
+  logo: 'https://ticraft.cl/images/logo.webp',
+  description: 'Soluciones de arquitectura cloud, desarrollo de software y automatización.',
+  contactPoint: { '@type': 'ContactPoint', email: 'contacto@ticraft.cl', contactType: 'customer service' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Santiago', addressRegion: 'Región Metropolitana', addressCountry: 'CL' },
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content={description} />
+    <meta name="author" content="Felipe Leiva" />
+    <meta name="theme-color" content="#111827" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="apple-mobile-web-app-title" content="TICRAFT" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content="https://ticraft.cl/images/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo TICRAFT.CL" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <link rel="stylesheet" href="/assets/site.css" />
+    {preloadPoster && <link rel="preload" href="/images/hero-poster.avif" as="image" type="image/avif" fetchpriority="high" />}
+    <slot name="head" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <header class="navbar">
+      <a href="/" class="logo" aria-label="TICRAFT.CL, inicio"><img class="logo-mark" src="/images/logo-mark.webp" width="44" height="44" alt="" decoding="async" /><span class="logo-text">TICRAFT<span class="accent">.CL</span></span></a>
+      <nav aria-label="Principal">
+        <button class="nav-toggle" type="button" popovertarget="menu-principal">Menú</button>
+        <ul class="nav-links" id="menu-principal" popover="auto">
+          <li><a href={`${anchorBase}#servicios`} data-spy="servicios">Servicios</a></li>
+          {showCases && <li><a href={`${anchorBase}#casos`} data-spy="casos">Casos</a></li>}
+          <li><a href={`${anchorBase}#stack`} data-spy="stack">Tecnologías</a></li>
+          <li><a href="/blog" aria-current={isBlogPage ? 'page' : undefined}>Blog</a></li>
+          <li><a href={contactHref} class="btn-contact">Contáctanos <span aria-hidden="true">→</span></a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main><slot /></main>
+
+    <footer>
+      <div class="footer-content">
+        <img class="footer-mark" src="/images/logo-mark.webp" width="64" height="64" alt="" loading="lazy" decoding="async" />
+        <a href="/" class="footer-logo">TICRAFT<span class="accent">.CL</span></a>
+        <p class="footer-tagline">Soluciones tecnológicas escalables, seguras y de alto rendimiento.</p>
+        <div class="footer-links">
+          <a href="/#servicios">Servicios</a>
+          <a href="/blog">Blog</a>
+          <a href="mailto:contacto@ticraft.cl">Contacto</a>
+        </div>
+        <p class="footer-copy">© {new Date().getFullYear()} TICRAFT.CL | Todos los derechos reservados</p>
+        <a href="mailto:contacto@ticraft.cl" class="footer-email">contacto@ticraft.cl</a>
+      </div>
+    </footer>
+    <script is:inline src="/assets/nav.js" defer></script>
+    {loadHeroScript && <script is:inline src="/assets/hero.js" defer></script>}
+  </body>
+</html>
