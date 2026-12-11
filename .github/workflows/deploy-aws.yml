@@ -1,0 +1,57 @@
+name: Deploy Astro to AWS (S3 + CloudFront)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # necesario para OIDC con AWS
+
+concurrency:
+  group: "aws-deploy"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # No corre hasta que existan las variables del repo (salidas del stack de CloudFormation)
+    if: ${{ vars.AWS_DEPLOY_ROLE_ARN != '' }}
+    runs-on: ubuntu-latest
+    env:
+      AWS_REGION: us-east-1
+      BUCKET: ${{ vars.AWS_S3_BUCKET }}
+      DISTRIBUTION_ID: ${{ vars.AWS_CLOUDFRONT_DISTRIBUTION_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: Credenciales AWS via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Subir assets con hash (cache larga)
+        run: |
+          aws s3 sync dist/_astro "s3://$BUCKET/_astro" \
+            --cache-control "public,max-age=31536000,immutable"
+
+      - name: Subir resto del sitio (cache corta)
+        run: |
+          aws s3 sync dist/ "s3://$BUCKET/" --delete \
+            --exclude "_astro/*" --exclude "CNAME" \
+            --cache-control "public,max-age=300"
+
+      - name: Invalidar cache de CloudFront
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "$DISTRIBUTION_ID" --paths "/*"
