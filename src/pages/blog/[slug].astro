@@ -22,7 +22,27 @@ function formatDate(date: Date): string {
 }
 ---
 
-<Layout title={post.data.title} description={post.data.description}>
+<Layout
+  title={post.data.title}
+  description={post.data.description}
+  ogType="article"
+  publishedTime={post.data.date.toISOString()}
+  extraJsonLd={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: post.data.title,
+      description: post.data.description,
+      datePublished: post.data.date.toISOString(),
+      inLanguage: 'es-CL',
+      keywords: post.data.tags.join(', '),
+      image: 'https://ticraft.cl/images/og-image.png',
+      mainEntityOfPage: `https://ticraft.cl/blog/${post.id.replace(/\.md$/, '')}/`,
+      author: { '@type': 'Person', name: 'Felipe Leiva' },
+      publisher: { '@id': 'https://ticraft.cl/#organization' },
+    },
+  ]}
+>
   <article class="blog-post">
     <header class="post-header">
       <a href="/blog" class="back-link">← Volver al blog</a>
